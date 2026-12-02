@@ -32,7 +32,10 @@ public class LoggingFilter implements Filter {
         Long inTime = System.currentTimeMillis();
 
         System.out.println("Incoming Request : " + requestId + " => " + httpRequest.getMethod() + ": " + httpRequest.getRequestURI());
+
+        // Proceeding the request either to next Filter or DispatcherServlet
         chain.doFilter(httpRequest, httpResponse); // ============= point where request is transferred. ===============
+
         Long outTime = System.currentTimeMillis();
         long actualTime = outTime - inTime;
         System.out.println("Request is served.");

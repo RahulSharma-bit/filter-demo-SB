@@ -18,14 +18,20 @@ public class SecurityFilter implements Filter {
 
     @Override
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain chain) throws IOException, ServletException {
-        // Getting HttpServletRequest and HttpServletResponse Objects
 
+        // Getting HttpServletRequest and HttpServletResponse Objects
         HttpServletRequest httpRequest = (HttpServletRequest) servletRequest;
         HttpServletResponse httpResponse = (HttpServletResponse) servletResponse;
 
+        // Validations
+        if (httpRequest.getHeader("token") == null || !httpRequest.getHeader("token").equals("12345")) {
+            httpResponse.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            return;
+        }
+
         // Proceeding the request either to next Filter or DispatcherServlet
-        chain.doFilter(httpRequest,httpResponse);
-        System.out.println("request passed through security Filter");
+        chain.doFilter(httpRequest, httpResponse);
+
 
     }
 

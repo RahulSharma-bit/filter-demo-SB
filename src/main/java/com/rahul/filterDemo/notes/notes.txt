@@ -1,8 +1,22 @@
 So as of now we have just used the filter LoggingFilter and for now we have commented out SecurityFilter,
 Filter Interface from the house of import jakarta.servlet.*; contains 3 methods which are
 (1) init() => can be left without any definition
-(2) doFilter() we must have to define the definition and also we pass the request to next filter or dispatcher servlet here
+(2) doFilter() we must have to define the definition, and also we pass the request to next filter or dispatcher servlet here
 (3) destroy() => can be left without any definition
 
 we have to annotate the Filter class with @Component because we want spring to manage its beans
 the priority of the Filter can be assigned using annotation @Order(numeric-value)
+
+
+
+in SecurityFilter we have applied the validations to check the token from the HttpRequest Header, and also we have
+set the response status for the client here when certain validation fail point to remember is we don't have to return
+the response status we just have to return simply return; before that we have to set the response status using
+object of HttpServletResponse as shown below
+
+e.g
+        // Validations
+        if (httpRequest.getHeader("token") == null || !httpRequest.getHeader("token").equals("12345")) {
+            httpResponse.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            return;
+        }
