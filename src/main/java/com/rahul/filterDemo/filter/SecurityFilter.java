@@ -24,15 +24,16 @@ public class SecurityFilter implements Filter {
         HttpServletResponse httpResponse = (HttpServletResponse) servletResponse;
 
         // Validations
+        String tokenFailureMessage = """
+                {
+                "message" : "Either token Missing or Invalid"
+                }
+                """;
         // (1) validation for checking token in the request header
         if (httpRequest.getHeader("token") == null || !httpRequest.getHeader("token").equals("12345")) {
             httpResponse.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             httpResponse.setContentType("application/json");
-            httpResponse.getWriter().write(
-                    "{\n" +
-                            "    \"message\" : \"invalid token found\"\n" +
-                            "}"
-            );
+            httpResponse.getWriter().write(tokenFailureMessage);
             return;
         }
 
