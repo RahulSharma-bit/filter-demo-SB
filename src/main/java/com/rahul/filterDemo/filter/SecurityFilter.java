@@ -36,9 +36,17 @@ public class SecurityFilter implements Filter {
             return;
         }
 
+        String apiKeyFailure = """
+                {
+                "message" : "Invalid Api Key Received"
+                }
+                """;
         // (2) validation for checking valid API-KEY
         if(httpRequest.getHeader("x-api-key") == null || !httpRequest.getHeader("x-api-key").equals("x-api-x")){
             httpResponse.setStatus(HttpServletResponse.SC_NOT_ACCEPTABLE);
+            httpResponse.setContentType("application/json");
+            httpResponse.getWriter().write(apiKeyFailure);
+
             return;
         }
 
