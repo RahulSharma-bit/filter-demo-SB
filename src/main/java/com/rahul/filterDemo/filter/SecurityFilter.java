@@ -12,7 +12,7 @@ import java.io.IOException;
 @Order(2)
 public class SecurityFilter implements Filter {
     @Override
-    public void init(FilterConfig filterConfig) throws ServletException {
+    public void init(FilterConfig filterConfig) throws ServletException { // this method isn't mandatory and can be removed.............
         Filter.super.init(filterConfig);
     }
 
@@ -24,8 +24,16 @@ public class SecurityFilter implements Filter {
         HttpServletResponse httpResponse = (HttpServletResponse) servletResponse;
 
         // Validations
+
+        // (1) validation for checking token in the request header
         if (httpRequest.getHeader("token") == null || !httpRequest.getHeader("token").equals("12345")) {
             httpResponse.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            return;
+        }
+
+        // (2) validation for checking valid API-KEY
+        if(httpRequest.getHeader("x-api-key") == null || !httpRequest.getHeader("x-api-key").equals("x-api-x")){
+            httpResponse.setStatus(HttpServletResponse.SC_NOT_ACCEPTABLE);
             return;
         }
 
@@ -36,7 +44,7 @@ public class SecurityFilter implements Filter {
     }
 
     @Override
-    public void destroy() {
+    public void destroy() { // this method isn't mandatory and can be removed.............
         Filter.super.destroy();
     }
 }
