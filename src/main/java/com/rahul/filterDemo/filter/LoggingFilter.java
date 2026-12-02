@@ -7,7 +7,6 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
-import java.util.Date;
 import java.util.UUID;
 
 @Component
@@ -15,7 +14,7 @@ import java.util.UUID;
 public class LoggingFilter implements Filter {
 
     @Override
-    public void init(FilterConfig filterConfig) throws ServletException {
+    public void init(FilterConfig filterConfig) throws ServletException { // this method isn't mandatory and can be removed.............
         Filter.super.init(filterConfig);
     }
 
@@ -29,20 +28,20 @@ public class LoggingFilter implements Filter {
         HttpServletRequest httpRequest = (HttpServletRequest) request;
         HttpServletResponse httpResponse = (HttpServletResponse) response;
 
-        UUID requestId =  UUID.randomUUID();
+        UUID requestId = UUID.randomUUID();
         Long inTime = System.currentTimeMillis();
 
         System.out.println("Incoming Request : " + requestId + " => " + httpRequest.getMethod() + ": " + httpRequest.getRequestURI());
-        chain.doFilter(httpRequest, httpResponse);
+        chain.doFilter(httpRequest, httpResponse); // ============= point where request is transferred. ===============
         Long outTime = System.currentTimeMillis();
         long actualTime = outTime - inTime;
         System.out.println("Request is served.");
-        System.out.println("request id : " + requestId + " takes " + actualTime + " ms" );
+        System.out.println("request id : " + requestId + " takes " + actualTime + " ms");
 
     }
 
     @Override
-    public void destroy() {
+    public void destroy() { // this method isn't mandatory and can be removed.............
         Filter.super.destroy();
     }
 }
