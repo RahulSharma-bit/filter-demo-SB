@@ -1,0 +1,8 @@
+So as of now we have just used the filter LoggingFilter and for now we have commented out SecurityFilter,
+Filter Interface from the house of import jakarta.servlet.*; contains 3 methods which are
+(1) init() => can be left without any definition
+(2) doFilter() we must have to define the definition and also we pass the request to next filter or dispatcher servlet here
+(3) destroy() => can be left without any definition
+
+we have to annotate the Filter class with @Component because we want spring to manage its beans
+the priority of the Filter can be assigned using annotation @Order(numeric-value)
