@@ -7,6 +7,7 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.util.Date;
 import java.util.UUID;
 
 @Component
@@ -29,11 +30,14 @@ public class LoggingFilter implements Filter {
         HttpServletResponse httpResponse = (HttpServletResponse) response;
 
         UUID requestId =  UUID.randomUUID();
+        Long inTime = System.currentTimeMillis();
 
-
-        System.out.println("Incoming Request : " + requestId + httpRequest.getMethod() + " " + httpRequest.getRequestURI());
+        System.out.println("Incoming Request : " + requestId + " => " + httpRequest.getMethod() + ": " + httpRequest.getRequestURI());
         chain.doFilter(httpRequest, httpResponse);
+        Long outTime = System.currentTimeMillis();
+        long actualTime = outTime - inTime;
         System.out.println("Request is served.");
+        System.out.println("request id : " + requestId + " takes " + actualTime + " ms" );
 
     }
 
