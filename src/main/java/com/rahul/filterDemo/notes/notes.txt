@@ -20,3 +20,39 @@ e.g
             httpResponse.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             return;
         }
+
+================= Modifying the response received from controller before giving it back to client ====================
+first of all it is not a good practise, and it can lead to issues if response not handled properly we must try to avoid
+it.
+
+before passing the filter chain to next step create object of ContentCachingResponseWrapper
+e.g.
+ContentCachingResponseWrapper wrappedResponse = new ContentCachingResponseWrapper;
+
+now instead of passing the servletResponse to filter chain we will pass wrappedResponse.
+
+now after the filterChain passing process
+(1) we will get the byte[] from the wrappedResponse
+byte[] originalBodyBytes = wrappedResponse.getContentAsByteArray();
+
+(2) converting byte array to String
+String originalBody = new String(originalBodyBytes);
+
+(3) Injecting the original String to our desired string using formatted string method.
+        String modifiedBody = """
+                {
+                "originalResponse" :%s,
+                "appName" "Filter Demo Application
+                }
+                """.formatted(originalBody);
+
+(4) Resetting the buffer as it still contains actual response body.
+        wrappedResponse.resetBuffer();
+
+(5) writing new modified response to wrappedResponse using Writer
+        wrappedResponse.getWriter().write(modifiedBody);
+
+(6) Copying wrappedResponse to response.
+        wrappedResponse.copyBodyToResponse();
+
+
